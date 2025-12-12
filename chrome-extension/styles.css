@@ -1,0 +1,28 @@
+
+.creatos-deck-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #8b5cf6; /* Violet-600 */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-family: 'Google Sans', Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: background-color 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.creatos-deck-btn:hover {
+    background-color: #7c3aed; /* Violet-700 */
+}
+
+.creatos-deck-btn svg {
+    width: 16px;
+    height: 16px;
+}

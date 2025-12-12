@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creatos Opal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/index.css">
+    <style>
+      @keyframes scroll-suggestions {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); } /* -50% because the content is duplicated */
+      }
+      @keyframes subtle-fade-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes message-fade-in {
+        from { opacity: 0; transform: translateY(15px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .interactive-component-overlay:hover {
+        background-color: rgba(139, 92, 246, 0.15); /* a light purple from violet-500 */
+        outline: 1px dashed rgba(139, 92, 246, 0.7);
+        cursor: move;
+      }
+      .chevron-marker {
+        clip-path: polygon(0% 0%, 75% 50%, 0% 100%);
+      }
+      .direct-editable:hover {
+        outline: 1px dashed rgba(139, 92, 246, 0.7); /* a light purple from violet-500 */
+        background-color: rgba(139, 92, 246, 0.1);
+      }
+      .direct-editable:focus {
+          outline: 2px solid rgba(139, 92, 246, 1);
+          background-color: rgba(139, 92, 246, 0.15);
+      }
+      /* Custom Scrollbar Styles */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.1);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.4); /* violet-500 with opacity */
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(139, 92, 246, 0.6);
+      }
+      .theme-dark ::-webkit-scrollbar-track {
+        background: rgba(255,255,255,0.1);
+      }
+      .theme-dark ::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.5);
+      }
+      .theme-dark ::-webkit-scrollbar-thumb:hover {
+        background: rgba(139, 92, 246, 0.7);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: ['class', '.theme-dark'],
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'scroll-suggestions': 'scroll-suggestions 40s linear infinite',
+              'subtle-fade-in': 'subtle-fade-in 0.5s ease-out forwards',
+              'message-fade-in': 'message-fade-in 0.5s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@19.1.1/",
+    "react": "https://aistudiocdn.com/react@19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@1.17.0",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "url": "https://aistudiocdn.com/url@^0.11.4",
+    "vite": "https://aistudiocdn.com/vite@^7.1.6",
+    "nanoid": "https://aistudiocdn.com/nanoid@^5.1.6"
+  }
+}
+</script>
+</head>
+  <body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <!-- ECharts Library -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <!-- Mermaid.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- idb library for IndexedDB -->
+    <script src="https://cdn.jsdelivr.net/npm/idb@7/build/umd.js"></script>
+  </body>
+</html>
